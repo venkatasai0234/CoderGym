@@ -839,6 +839,62 @@
             "requirements": {
                 "validation": "AUC/AP reported with deterministic sampling."
             }
+        },
+        {
+            "series": "Regression (New)",
+            "level": 1,
+            "id": "reg_new1_sin_wave",
+            "algorithm": "MLP Regression (Sin)",
+            "description": "Predict y = sin(x) with a small MLP; demonstrates single-output regression.",
+            "interface_protocol": "pytorch_task_v1",
+            "requirements": {
+                "data": "Synthetic: x uniform in [-2pi,2pi], y = sin(x) + noise",
+                "implementation": "PyTorch nn + optimizer; single-file task.py",
+                "evaluation": "Compute MSE and R2 on train and validation; expect val R2 > 0.8",
+                "output": "Save model.pt artifact and exit 0 on success"
+            }
+        },
+        {
+            "series": "Regression (New)",
+            "level": 1,
+            "id": "reg_new2_multioutput",
+            "algorithm": "MLP Multi-output (Sin & Cos)",
+            "description": "Predict sin(x) and cos(x) simultaneously from x using an MLP.",
+            "interface_protocol": "pytorch_task_v1",
+            "requirements": {
+                "data": "Synthetic: inputs x, targets [sin(x), cos(x)] with light noise",
+                "implementation": "PyTorch nn + optimizer; multi-output regression; single-file task.py",
+                "evaluation": "Compute MSE and R2 (multioutput) on train and validation; expect val R2 > 0.85",
+                "output": "Save model.pt artifact and exit 0 on success"
+            }
+        },
+        {
+            "series": "Regression (New)",
+            "level": 1,
+            "id": "reg_new3_dropout",
+            "algorithm": "Dropout Regularized Regression",
+            "description": "Regression model demonstrating dropout and weight decay regularization.",
+            "interface_protocol": "pytorch_task_v1",
+            "requirements": {
+                "data": "Synthetic multivariate features with nonlinear target",
+                "implementation": "PyTorch nn with Dropout; SGD with momentum and weight_decay",
+                "evaluation": "Compute MSE and R2 on train and validation; expect val R2 > 0.75",
+                "output": "Save model.pt artifact and exit 0 on success"
+            }
+        },
+        {
+            "series": "Regression (New)",
+            "level": 1,
+            "id": "reg_new4_make_regression",
+            "algorithm": "MakeRegression Demo (sklearn source)",
+            "description": "Use sklearn.make_regression to generate a dataset and train a small MLP.",
+            "interface_protocol": "pytorch_task_v1",
+            "requirements": {
+                "data": "sklearn.datasets.make_regression used as data source",
+                "implementation": "PyTorch nn + Adam optimizer; single-file task.py",
+                "evaluation": "Compute MSE and R2 on train and validation; expect val R2 > 0.6",
+                "output": "Save model.pt artifact and exit 0 on success"
+            }
         }
     ]
 }
